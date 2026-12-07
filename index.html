@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>آزمون ریاضی فصل ۲ (کسرها) — آموزگار مهتاب سعیدی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --p:#6c5ce7; --p2:#a29bfe; --pink:#ff8fab;
+    --ok:#22b573; --no:#e74c3c;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0; font-family:'Vazirmatn',Tahoma,sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, #d9ecff 0%, transparent 45%),
+      radial-gradient(circle at 90% 15%, #ffe0f0 0%, transparent 45%),
+      radial-gradient(circle at 50% 100%, #e6ffe9 0%, transparent 50%),
+      linear-gradient(160deg,#f3f8ff,#fdf5ff 60%,#f2fff6);
+    background-attachment:fixed;
+    color:#243044; min-height:100%;
+    display:flex; align-items:center; justify-content:center;
+    padding:18px; padding-bottom: 310px;
+  }
+  #fx{position:fixed; inset:0; pointer-events:none; z-index:9998;}
+  #flash{position:fixed; inset:0; pointer-events:none; z-index:9997; background:radial-gradient(circle,rgba(255,0,0,.55),rgba(180,0,0,.85)); opacity:0;}
+  #flash.on{animation:flashRed .75s ease-out;}
+  @keyframes flashRed{0%{opacity:0} 12%{opacity:1} 45%{opacity:.55} 100%{opacity:0}}
+  .shake{animation:shk .45s;}
+  @keyframes shk{0%,100%{transform:translateX(0)} 20%{transform:translateX(-9px)} 40%{transform:translateX(9px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)}}
+
+  .wrap{width:100%; max-width:820px; position:relative; z-index:2;}
+  .screen{display:none; animation:pop .45s ease;}
+  .screen.active{display:block;}
+  @keyframes pop{from{opacity:0; transform:translateY(14px) scale(.99);} to{opacity:1; transform:none;}}
+
+  .card{background:var(--card); border-radius:26px; box-shadow:0 18px 45px rgba(90,80,160,.16), 0 2px 0 #fff inset; padding:26px 24px; border:1px solid rgba(108,92,231,.12);}
+
+  /* صفحه اول */
+  .hero{text-align:center;}
+  .teacher-badge{display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,#6c5ce7,#a29bfe); color:#fff; padding:11px 26px; border-radius:999px; font-size:1.15rem; font-weight:800; margin-bottom:6px; box-shadow:0 10px 24px rgba(108,92,231,.35);}
+  .hero h1{ font-size:1.75rem; margin:14px 0 4px; color:#3b2fa0; font-weight:800; }
+  .hero h2{ font-size:1.05rem; margin:0 0 18px; color:#7c6bd6; font-weight:600; }
+  .frac-deco{font-size:2.2rem; letter-spacing:6px; margin:6px 0 14px;}
+  .frac-deco span{display:inline-block; animation:float 2.4s ease-in-out infinite;}
+  .frac-deco span:nth-child(2){animation-delay:.3s}
+  .frac-deco span:nth-child(3){animation-delay:.6s}
+  .frac-deco span:nth-child(4){animation-delay:.9s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .info-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:18px 0;}
+  .info-box{background:linear-gradient(160deg,#f4f1ff,#ffffff); border:1.5px solid #e6e0ff; border-radius:18px; padding:14px 10px; text-align:center;}
+  .info-box .ico{font-size:1.6rem; display:block; margin-bottom:4px;}
+  .info-box b{display:block; font-size:1rem; color:#4a3ab8;}
+  .info-box small{color:#7a7f95; font-size:.82rem;}
+  .howto{background:linear-gradient(160deg,#fff8e6,#fffdf7); border:1.5px dashed #ffc94d; border-radius:18px; padding:16px 18px; text-align:right; margin-top:6px; font-size:.95rem; line-height:2; color:#5b4a20;}
+  .howto b{color:#b8791a;}
+
+  .btn{font-family:inherit; cursor:pointer; border:none; border-radius:16px; padding:15px 42px; font-size:1.1rem; font-weight:800; color:#fff; background:linear-gradient(135deg,#6c5ce7,#8f7bff); box-shadow:0 12px 26px rgba(108,92,231,.35); transition:transform .15s, box-shadow .15s; margin-top:20px;}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 16px 32px rgba(108,92,231,.45);}
+  .btn:active{transform:scale(.97);}
+  .btn.big{font-size:1.2rem; padding:17px 60px;}
+
+  /* صفحه نام */
+  .name-page h2{text-align:center; color:#3b2fa0; margin:0 0 6px; font-size:1.5rem;}
+  .name-page p.sub{text-align:center; color:#8890a6; margin:0 0 24px; font-size:.95rem;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-weight:700; margin-bottom:7px; color:#4a4f66; font-size:.95rem;}
+  .field input{width:100%; padding:15px 18px; font-family:inherit; font-size:1.05rem; border:2px solid #e3e0f5; border-radius:16px; background:#faf9ff; color:#2c3350; transition:.2s; outline:none;}
+  .field input:focus{border-color:var(--p2); background:#fff; box-shadow:0 0 0 5px rgba(162,155,254,.18);}
+  .center{text-align:center;}
+
+  /* هشدار تقلب */
+  #errorMsg {
+    display: none;
+    background: #ffeceb;
+    color: #a5281b;
+    border: 2px solid #ffbdb5;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    line-height: 1.8;
+    animation: pop .3s;
+  }
+
+  /* صفحه آزمون */
+  .quiz-top{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+  .pill{background:#fff; border-radius:999px; padding:9px 18px; font-weight:800; font-size:.95rem; color:#4a3ab8; box-shadow:0 6px 18px rgba(90,80,160,.13); display:inline-flex; align-items:center; gap:7px;}
+  .pill.timer{color:#c0392b;}
+  .pill.timer.warn{animation:blink 1s infinite;}
+  @keyframes blink{50%{background:#ffe3e3;}}
+  .student-tag{font-size:.85rem; color:#7a7f95;}
+  .bar{height:11px; background:#ece9fb; border-radius:99px; overflow:hidden; margin-bottom:20px;}
+  .bar > i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#6c5ce7,#ff8fab,#ffd93d); border-radius:99px; transition:width .45s ease;}
+  .q-type{display:inline-block; font-size:.78rem; font-weight:800; color:#fff; background:linear-gradient(135deg,#ff8fab,#ff6b9d); padding:5px 15px; border-radius:999px; margin-bottom:12px;}
+  
+  .q-text{font-size:1.22rem; font-weight:700; line-height:2.6; color:#2b2f45; margin:0 0 20px; padding:18px 20px; background:linear-gradient(160deg,#f7f5ff,#ffffff); border-right:6px solid var(--p2); border-radius:16px;}
+
+  /* کادر مقایسه کسرها (چپ‌چین اجباری) */
+  .comparison-box {
+    direction: ltr !important;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #3b2fa0;
+    width: 100%;
+  }
+
+  /* گزینه‌ها */
+  .opts{display:grid; gap:11px;}
+  .opt{font-family:inherit; text-align:right; cursor:pointer; background:#fff; border:2px solid #e6e3f7; border-radius:16px; padding:15px 20px; font-size:1.05rem; font-weight:600; color:#333a55; transition:.18s; display:flex; align-items:center; gap:12px;}
+  .opt:hover:not(:disabled){border-color:var(--p2); background:#faf9ff; transform:translateX(-4px);}
+  .opt:disabled{cursor:default; opacity:.95;}
+  .opt .num{width:30px; height:30px; border-radius:50%; flex:0 0 30px; background:#efeaff; color:#5b4bc4; font-weight:800; font-size:.9rem; display:flex; align-items:center; justify-content:center;}
+  .opt.correct{background:#e7fbf0; border-color:var(--ok); color:#0e7a4b;}
+  .opt.correct .num{background:var(--ok); color:#fff;}
+  .opt.wrong{background:#ffeceb; border-color:var(--no); color:#a5281b;}
+  .opt.wrong .num{background:var(--no); color:#fff;}
+  
+  /* استایل خاص برای گزینه‌های ریاضی (چپ‌چین) */
+  .opt-math { direction: ltr !important; justify-content: center; font-size: 1.3rem; padding: 18px; }
+
+  /* کادرهای درون‌متنی */
+  .inline-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 6px; position: relative; top: -2px; }
+  .inline-frac input { width: 42px; height: 34px; font-size: 1.1rem; font-family: inherit; font-weight: 800; text-align: center; border: 2px solid #dcd6f7; border-radius: 8px; background: #fff; color: #2c3350; outline: none; padding: 0; transition: .2s; }
+  .inline-frac input:focus { border-color: var(--p); box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15); }
+  .inline-frac input.correct { border-color: var(--ok); background: #e7fbf0; color: #0e7a4b; }
+  .inline-frac input.wrong { border-color: var(--no); background: #ffeceb; color: #a5281b; }
+  .inline-frac .line { width: 44px; height: 2.5px; background: #6c5ce7; margin: 4px 0; border-radius: 2px; }
+
+  /* کادر ترکیبی (مخلوط) - اصلاح شده برای نمایش چپ‌چین */
+  .mixed-input { 
+    display: inline-flex; 
+    flex-direction: row;
+    direction: ltr; /* قفل کردن جهت به چپ‌چین */
+    align-items: center; 
+    justify-content: center; 
+    gap: 6px; 
+    vertical-align: middle; 
+    margin: 0 6px; 
+  }
+  .mixed-input .whole-num { width: 36px; height: 34px; font-size: 1.1rem; font-family: inherit; font-weight: 800; text-align: center; border: 2px solid #dcd6f7; border-radius: 8px; background: #fff; color: #2c3350; outline: none; padding: 0; transition: .2s; }
+  .mixed-input .whole-num:focus { border-color: var(--p); box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15); }
+  .mixed-input .whole-num.correct { border-color: var(--ok); background: #e7fbf0; color: #0e7a4b; }
+  .mixed-input .whole-num.wrong { border-color: var(--no); background: #ffeceb; color: #a5281b; }
+
+  .inline-text { display: inline-block; padding: 6px 12px; border: 2px solid #dcd6f7; border-radius: 10px; background: #fff; font-size: 1.1rem; font-weight: 700; color: #2c3350; outline: none; width: 110px; text-align: center; vertical-align: middle; transition: .2s; margin: 0 4px; }
+  .inline-text:focus { border-color: var(--p); box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15); }
+  .inline-text.correct { border-color: var(--ok); background: #e7fbf0; color: #0e7a4b; }
+  .inline-text.wrong { border-color: var(--no); background: #ffeceb; color: #a5281b; }
+  
+  /* کادر متنی پهن (برای کلمات) */
+  .inline-text.text-input { width: 170px; }
+  
+  .inline-textarea { display: block; width: 100%; min-height: 90px; padding: 12px; border: 2px solid #dcd6f7; border-radius: 14px; font-family: inherit; font-size: 1rem; font-weight: 600; color: #2c3350; outline: none; margin-top: 10px; resize: vertical; line-height: 1.8; transition: .2s; }
+  .inline-textarea:focus { border-color: var(--p); box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15); }
+  .inline-textarea.correct { border-color: var(--ok); background: #e7fbf0; }
+  .inline-textarea.wrong { border-color: var(--no); background: #ffeceb; }
+
+  .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 6px; font-weight: 800; line-height: 1.1; position: relative; top: -2px; color: #3b2fa0; }
+  .fraction .num { border-bottom: 2.5px solid currentColor; padding: 0 8px; }
+  .fraction .den { padding: 0 8px; }
+
+  #numpad { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); border-top: 2px solid #dcd6f7; padding: 10px; display: none; grid-template-columns: repeat(5, 1fr); gap: 8px; z-index: 1000; max-width: 800px; margin: 0 auto; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 30px rgba(90,80,160,.15); }
+  #numpad.active { display: grid; }
+  .num-btn { font-family: inherit; font-size: 1.4rem; font-weight: 800; padding: 14px 0; background: #fff; color: #4a3ab8; border: 1.5px solid #e6e0ff; border-radius: 12px; cursor: pointer; transition: .1s; user-select: none; touch-action: manipulation; }
+  .num-btn:active { background: #d6cffb; transform: scale(0.95); }
+  .num-btn.action { background: #ffeceb; color: #a5281b; border-color: #ffbdb5; font-size: 1.1rem; }
+  .num-btn.action:active { background: #ffbdb5; }
+  .num-btn.clear { background: #fff3cd; color: #b8791a; border-color: #ffeeba; font-size: 1.1rem; }
+  .num-btn.clear:active { background: #ffeeba; }
+
+  .row-btns{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; justify-content: center;}
+  .btn-mini{font-family:inherit; cursor:pointer; border:none; border-radius:14px; padding:14px 40px; font-size:1.1rem; font-weight:800; color:#fff; background:linear-gradient(135deg,#6c5ce7,#8f7bff); box-shadow:0 8px 20px rgba(108,92,231,.28); transition:.16s;}
+  .btn-mini:hover{transform:translateY(-2px);}
+  .btn-mini.next{background:linear-gradient(135deg,#22b573,#3ddc97); box-shadow:0 8px 20px rgba(34,181,115,.3);}
+  .btn-mini:disabled{opacity:.5; cursor:not-allowed; transform:none;}
+
+  .feedback{margin-top:16px;}
+  .fb{border-radius:16px; padding:15px 18px; font-weight:700; font-size:1rem; line-height:1.9; animation:pop .35s;}
+  .fb.ok{background:#e7fbf0; color:#0e7a4b; border:2px solid #9fe8c4;}
+  .fb.no{background:#ffeceb; color:#a5281b; border:2px solid #ffbdb5;}
+  .fb small{display:block; font-weight:600; opacity:.9; margin-top:4px; font-size:.92rem;}
+
+  /* صفحه نتیجه */
+  .result-card{text-align:center;}
+  .medal{font-size:4.4rem; line-height:1; animation:float 2.4s ease-in-out infinite;}
+  .result-card h2{margin:10px 0 2px; font-size:1.6rem; color:#3b2fa0;}
+  .resName{color:#7a7f95; font-weight:700; margin:0 0 16px;}
+  .scoreCircle{width:150px; height:150px; margin:8px auto 18px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:conic-gradient(#6c5ce7 var(--deg,0deg), #ece9fb 0deg); position:relative;}
+  .scoreCircle::after{content:''; position:absolute; inset:12px; background:#fff; border-radius:50%; box-shadow:inset 0 3px 12px rgba(90,80,160,.1);}
+  .scoreCircle span, .scoreCircle small{position:relative; z-index:1;}
+  .scoreCircle span{font-size:2.4rem; font-weight:800; color:#4a3ab8; line-height:1;}
+  .scoreCircle small{font-size:.85rem; color:#8890a6; font-weight:700; margin-top:4px;}
+  .resMsg{background:linear-gradient(160deg,#f7f5ff,#ffffff); border:2px dashed #d6cffb; border-radius:18px; padding:16px 18px; line-height:2; font-weight:600; color:#4a4f66; font-size:1rem;}
+  .stats{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:16px 0 4px;}
+  .stat{background:#f4f1ff; border-radius:14px; padding:11px 20px; font-weight:800; color:#4a3ab8; font-size:.95rem;}
+  .stat.g{background:#e7fbf0; color:#0e7a4b;}
+  .stat.r{background:#ffeceb; color:#a5281b;}
+
+  @media(max-width:520px){
+    body { padding-bottom: 290px; }
+    #numpad { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px; }
+    .num-btn { padding: 12px 0; font-size: 1.2rem; }
+    .card{padding:20px 16px; border-radius:22px;}
+    .hero h1{font-size:1.4rem;}
+    .q-text{font-size:1.08rem; padding:15px;}
+    .opt{font-size:.98rem; padding:13px 15px;}
+    .opt-math { font-size: 1.1rem; padding: 15px; }
+    .btn{padding:14px 30px; font-size:1rem;}
+    .btn.big{padding:15px 40px;}
+    .inline-frac input { width: 36px; height: 30px; font-size: 1rem; }
+    .inline-frac .line { width: 38px; }
+    .inline-text { width: 85px; font-size: 1rem; }
+    .inline-text.text-input { width: 130px; }
+    .mixed-input .whole-num { width: 30px; height: 30px; font-size: 1rem; }
+    .comparison-box { font-size: 1.3rem; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+<div id="flash"></div>
+
+<div class="wrap">
+  <!-- صفحه ۱ -->
+  <section id="screen-intro" class="screen active">
+    <div class="card hero">
+      <div class="teacher-badge">👩‍🏫 آموزگار: مهتاب سعیدی</div>
+      <h1>آزمون ریاضی — فصل ۲</h1>
+      <h2>پایه چهارم دبستان | موضوع: کسرها</h2>
+      <div class="frac-deco">
+        <span>½</span><span>¼</span><span>⅓</span><span>⅕</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-box"><span class="ico">📝</span><b>۳۰ سوال</b><small>درست و نادرست، چهارگزینه‌ای، جای خالی، تشریحی</small></div>
+        <div class="info-box"><span class="ico">⏰</span><b>۶۰ دقیقه</b><small>زمان کل آزمون</small></div>
+        <div class="info-box"><span class="ico">🎯</span><b>فصل کسرها</b><small>خواندن، مقایسه، جمع و تفریق</small></div>
+      </div>
+      <div class="howto">
+        <b>راهنمای آزمون:</b><br>
+        ۱) در صفحه بعد، نام و نام خانوادگی خود را وارد کنید.<br>
+        ۲) برای پاسخ دادن به سوالات از <b>کیبورد لمسی</b> پایین صفحه استفاده کنید.<br>
+        ۳) در سوالات کسری، ابتدا روی کادر بالا (صورت) کلیک کنید، عدد را وارد کنید، سپس روی کادر پایین (مخرج) کلیک کنید.<br>
+        ۴) زمان‌سنج در بالای صفحه است؛ با پایان ۶۰ دقیقه، آزمون خودکار تمام می‌شود.
+      </div>
+      <button class="btn big" id="btnStart">شروع آزمون ✏️</button>
+    </div>
+  </section>
+
+  <!-- صفحه ۲ -->
+  <section id="screen-name" class="screen">
+    <div class="card name-page">
+      <h2>خوش آمدی 🌸</h2>
+      <p class="sub">لطفاً مشخصات خودت را وارد کن تا آزمون شروع شود</p>
+      
+      <div id="errorMsg">
+        ⛔ شما قبلاً در این آزمون شرکت کرده‌اید.<br>امکان شرکت مجدد وجود ندارد.
+      </div>
+
+      <div class="field">
+        <label for="inpFirst">نام</label>
+        <input id="inpFirst" type="text" placeholder="مثلاً: زهرا" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="inpLast">نام خانوادگی</label>
+        <input id="inpLast" type="text" placeholder="مثلاً: محمدی" autocomplete="off">
+      </div>
+      <div class="center">
+        <button class="btn" id="btnGoQuiz">ورود به آزمون ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحه ۳ -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-top">
+      <span class="pill" id="qCounter">سوال ۱ از ۳۰</span>
+      <span class="pill timer" id="timer">⏰ ۶۰:۰۰</span>
+      <span class="pill student-tag" id="studentTag">👤</span>
+    </div>
+    <div class="bar"><i id="progressBar"></i></div>
+    <div class="card">
+      <span class="q-type" id="qType">سوال</span>
+      <div class="q-text" id="qText"></div>
+      <div id="answerArea"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <div class="row-btns">
+        <button class="btn-mini next" id="btnNext" style="display:none">سوال بعدی ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحه ۴ -->
+  <section id="screen-result" class="screen">
+    <div class="card result-card">
+      <div class="medal" id="resMedal">🏅</div>
+      <h2 id="resTitle">نتیجهٔ آزمون</h2>
+      <p class="resName" id="resName"></p>
+      <div class="scoreCircle" id="scoreCircle">
+        <span id="resScore">۰</span>
+        <small>از ۳۰</small>
+      </div>
+      <div class="stats">
+        <div class="stat g" id="statOk">✔ درست: ۰</div>
+        <div class="stat r" id="statNo">✘ نادرست: ۰</div>
+        <div class="stat" id="statPct">درصد: ۰٪</div>
+      </div>
+      <p class="resMsg" id="resMsg"></p>
+      <button class="btn" onclick="location.reload()">🔄 آزمون مجدد</button>
+    </div>
+  </section>
+</div>
+
+<!-- کیبورد لمسی -->
+<div id="numpad">
+  <button type="button" class="num-btn" data-val="1">۱</button>
+  <button type="button" class="num-btn" data-val="2">۲</button>
+  <button type="button" class="num-btn" data-val="3">۳</button>
+  <button type="button" class="num-btn action" data-val="del">⌫ حذف</button>
+  <button type="button" class="num-btn clear" data-val="clear">C پاک</button>
+
+  <button type="button" class="num-btn" data-val="4">۴</button>
+  <button type="button" class="num-btn" data-val="5">۵</button>
+  <button type="button" class="num-btn" data-val="6">۶</button>
+  <button type="button" class="num-btn" data-val="/">/</button>
+  <button type="button" class="num-btn" data-val="-">-</button>
+
+  <button type="button" class="num-btn" data-val="7">۷</button>
+  <button type="button" class="num-btn" data-val="8">۸</button>
+  <button type="button" class="num-btn" data-val="9">۹</button>
+  <button type="button" class="num-btn" data-val="0">۰</button>
+  <button type="button" class="num-btn" data-val=" ">فاصله</button>
+</div>
+
+<script>
+/* =========================================================
+   ابزارها
+   ========================================================= */
+function fa(s){ return String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+
+function rf(s){
+  return String(s).replace(/\[\[([^\]]+)\]\]/g, (m, inner) => {
+    const p = inner.split('/');
+    return `<span class="fraction"><span class="num">${fa(p[0])}</span><span class="den">${fa(p[1])}</span></span>`;
+  });
+}
+
+function norm(s){
+  return String(s)
+    .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
+    .replace(/[\s\u200c\u200f\u200e.,،؛:!?؟"'()\-_]/g, '')
+    .trim();
+}
+
+/* =========================================================
+   سیستم جلوگیری از آزمون مجدد (LocalStorage)
+   ========================================================= */
+const STORAGE_KEY = 'math_exam_taken_students_v1';
+
+function hasTakenExam(fullName) {
+  const taken = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  return taken.includes(norm(fullName));
+}
+
+function markExamAsTaken(fullName) {
+  const taken = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const normalized = norm(fullName);
+  if (!taken.includes(normalized)) {
+    taken.push(normalized);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(taken));
+  }
+}
+
+/* =========================================================
+   صدا و افکت
+   ========================================================= */
+let actx = null;
+function ac(){ if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if(actx.state === 'suspended') actx.resume(); return actx; }
+function noiseBuf(dur){ const c = ac(), len = Math.max(1, Math.floor(c.sampleRate * dur)); const buf = c.createBuffer(1, len, c.sampleRate); const d = buf.getChannelData(0); for(let i=0;i<len;i++) d[i] = Math.random()*2 - 1; return buf; }
+function soundClap(){
+  try{
+    const c = ac();
+    for(let k=0;k<10;k++){
+      const t = c.currentTime + k*0.105 + Math.random()*0.02;
+      const src = c.createBufferSource(); src.buffer = noiseBuf(0.14);
+      const bp = c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value = 1100 + Math.random()*900; bp.Q.value = 1.1;
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.55, t+0.006); g.gain.exponentialRampToValueAtTime(0.0001, t+0.11);
+      src.connect(bp).connect(g).connect(c.destination); src.start(t); src.stop(t+0.16);
+    }
+  }catch(e){}
+}
+function soundGlass(){
+  try{
+    const c = ac(), t0 = c.currentTime;
+    const src = c.createBufferSource(); src.buffer = noiseBuf(0.6);
+    const hp = c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value = 2200;
+    const g = c.createGain(); g.gain.setValueAtTime(0.9, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0+0.55);
+    src.connect(hp).connect(g).connect(c.destination); src.start(t0); src.stop(t0+0.65);
+    for(let i=0;i<8;i++){
+      const t = t0 + 0.02 + Math.random()*0.18;
+      const o = c.createOscillator(); o.type = 'triangle'; const f = 2000 + Math.random()*3500;
+      o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f*0.35, t+0.28);
+      const gg = c.createGain(); gg.gain.setValueAtTime(0.0001, t); gg.gain.exponentialRampToValueAtTime(0.22, t+0.008); gg.gain.exponentialRampToValueAtTime(0.0001, t+0.32);
+      o.connect(gg).connect(c.destination); o.start(t); o.stop(t+0.36);
+    }
+  }catch(e){}
+}
+
+const canvas = document.getElementById('fx'), ctx = canvas.getContext('2d');
+let particles = [], rafId = null;
+function resizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+const COLORS = ['#ff6b6b','#ffd93d','#6bcB77','#4d96ff','#ff8fab','#c77dff','#ffa94d','#00d2d3'];
+const EMOJIS = ['🌸','🌺','🌼','🌷','🌹','✨','🎉','💮'];
+function celebrate(power){
+  const n = power === 'big' ? 140 : 70;
+  for(let i=0;i<n;i++){
+    const isEmoji = Math.random() < 0.35;
+    particles.push({ x: Math.random()*canvas.width, y: -30 - Math.random()*260, vx: (Math.random()-0.5)*2.4, vy: 1.8 + Math.random()*3.6, rot: Math.random()*Math.PI*2, vr: (Math.random()-0.5)*0.22, size: 7 + Math.random()*10, color: COLORS[(Math.random()*COLORS.length)|0], emoji: isEmoji ? EMOJIS[(Math.random()*EMOJIS.length)|0] : null, sway: Math.random()*Math.PI*2 });
+  }
+  if(!rafId) rafId = requestAnimationFrame(drawFX);
+}
+function drawFX(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(const p of particles){
+    p.sway += 0.05; p.x += p.vx + Math.sin(p.sway)*0.9; p.y += p.vy; p.rot += p.vr;
+    if(p.emoji){ ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.font = p.size*2 + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = 0.95; ctx.fillText(p.emoji, 0, 0); ctx.restore(); }
+    else { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/3, p.size, p.size*0.62); ctx.restore(); }
+  }
+  particles = particles.filter(p => p.y < canvas.height + 80);
+  if(particles.length) rafId = requestAnimationFrame(drawFX);
+  else { rafId = null; ctx.clearRect(0,0,canvas.width,canvas.height); }
+}
+function redFlash(){ const f = document.getElementById('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
+
+/* =========================================================
+   بانک سوالات (اصلاح نهایی و بدون ابهام)
+   ========================================================= */
+const QUESTIONS = [
+  { type:'blank', q:'هرگاه صورت و مخرج کسری با هم برابر باشند، آن کسر برابر است با [num]', inputs:['num'], accept:[['1','یک']], answerText:'یک (۱)' },
+  { type:'blank', q:'ربع یعنی [frac] و خمس یعنی [frac]', inputs:['frac','frac'], accept:[['1/4'],['1/5']], answerText:'یک‌چهارم و یک‌پنجم' },
+  { type:'blank', q:'نصف یعنی [frac] و ثلث یعنی [frac]', inputs:['frac','frac'], accept:[['1/2'],['1/3']], answerText:'یک‌دوم و یک‌سوم' },
+  { type:'blank', q:'هرگاه صورت کسری صفر باشد، آن کسر برابر است با [num]', inputs:['num'], accept:[['0','صفر']], answerText:'صفر (۰)' },
+  
+  { type:'blank', q:'حاصل ضرب <div class="comparison-box">[[2/7]] <span>×</span> ۲</div> را بنویسید. [frac]', inputs:['frac'], accept:[['4/7']], answerText:'[[4/7]]' },
+  { type:'blank', q:'کسر [[4/6]] را ساده کنید. [frac]', inputs:['frac'], accept:[['2/3']], answerText:'[[2/3]]' },
+  { type:'blank', q:'حاصل جمع <div class="comparison-box">[[3/4]] <span>+</span> [[1/4]]</div> را بنویسید. [frac]', inputs:['frac'], accept:[['4/4','1']], answerText:'[[1]]' },
+  { type:'blank', q:'حاصل تفریق <div class="comparison-box">[[5/9]] <span>-</span> [[2/9]]</div> را بنویسید. [frac]', inputs:['frac'], accept:[['3/9','1/3']], answerText:'[[3/9]] یا [[1/3]]' },
+  { type:'blank', q:'کسری بنویسید که صورت آن ۱۲ و مخرج آن ۲ برابر صورت باشد. [frac]', inputs:['frac'], accept:[['12/24','1/2']], answerText:'[[12/24]] یا [[1/2]]' },
+
+  { type:'mcq', q:'کسر [[3/4]] را چگونه می‌خوانیم؟', options:['سه چهارم','چهار سوم','سه سوم','چهار چهارم'], correct:0, answerText:'سه چهارم' },
+  { type:'mcq', q:'در کسر [[5/8]] عدد ۵ چه نام دارد؟', options:['صورت','مخرج','خط کسری','عدد صحیح'], correct:0, answerText:'صورت' },
+  { type:'mcq', q:'کدام کسر بزرگ‌تر است؟', options:['[[2/3]]','[[2/5]]','هر دو مساوی‌اند','نمی‌شود مقایسه کرد'], correct:0, answerText:'[[2/3]]' },
+  { type:'mcq', q:'نصف عدد ۱۰۰ کدام است؟', options:['۲۵','۵۰','۷۵','۱۰'], correct:1, answerText:'۵۰' },
+  { type:'mcq', q:'کدام کسر برابر ۱ است؟', options:['[[5/5]]','[[1/5]]','[[5/1]]','[[0/5]]'], correct:0, answerText:'[[5/5]]' },
+  
+  // سوالات مقایسه (بهبود یافته: انتخاب عبارت درست به جای علامت)
+  { type:'mcq', q:'کدام عبارت درست است؟ <div class="comparison-box">[[2/4]] <span>□</span> [[2/8]]</div>', options:['[[2/4]] > [[2/8]]', '[[2/4]] < [[2/8]]', '[[2/4]] = [[2/8]]', 'هیچ‌کدام'], correct:0, answerText:'[[2/4]] > [[2/8]]', isMathOpt: true },
+  { type:'mcq', q:'کدام عبارت درست است؟ <div class="comparison-box">[[11/15]] <span>□</span> [[3/5]]</div>', options:['[[11/15]] > [[3/5]]', '[[11/15]] < [[3/5]]', '[[11/15]] = [[3/5]]', 'هیچ‌کدام'], correct:0, answerText:'[[11/15]] > [[3/5]]', isMathOpt: true },
+  { type:'mcq', q:'کدام عبارت درست است؟ <div class="comparison-box">[[9/9]] <span>□</span> ۱</div>', options:['[[9/9]] > ۱', '[[9/9]] < ۱', '[[9/9]] = ۱', 'هیچ‌کدام'], correct:2, answerText:'[[9/9]] = ۱', isMathOpt: true },
+  { type:'mcq', q:'کدام عبارت درست است؟ <div class="comparison-box">[[7/5]] <span>□</span> [[5/5]]</div>', options:['[[7/5]] > [[5/5]]', '[[7/5]] < [[5/5]]', '[[7/5]] = [[5/5]]', 'هیچ‌کدام'], correct:0, answerText:'[[7/5]] > [[5/5]]', isMathOpt: true },
+  { type:'mcq', q:'کدام عبارت درست است؟ <div class="comparison-box">[[1/2]] <span>□</span> [[1/3]]</div>', options:['[[1/2]] > [[1/3]]', '[[1/2]] < [[1/3]]', '[[1/2]] = [[1/3]]', 'هیچ‌کدام'], correct:0, answerText:'[[1/2]] > [[1/3]]', isMathOpt: true },
+  
+  { type:'mcq', q:'یک ششم دانش‌آموزان کلاس شما بیشتر است یا یک ششم دانش‌آموزان مدرسه؟', options:['کلاس','مدرسه','مساوی هستند','بستگی به تعداد کل دارد'], correct:1, answerText:'مدرسه (چون تعداد کل دانش‌آموزان مدرسه بیشتر از یک کلاس است)' },
+  
+  { type:'mcq', q:'کدام کسر بزرگ‌تر از ۱ است؟', options:['[[7/5]]','[[5/7]]','[[1/7]]','[[7/7]]'], correct:0, answerText:'[[7/5]]' },
+  
+  { type:'blank', q:'زهرا ۹ بسته‌ی ۴ تایی مداد دارد. [[3/4]] آن را به دوستانش داده است. چند مداد باقی مانده است؟ [num]', inputs:['num'], accept:[['9','نه']], answerText:'۹ مداد' },
+  { type:'blank', q:'علی با [[1/4]] پول خود یک کتاب ۲۰۰۰ تومانی خرید. کل پول علی چقدر بود؟ [num]', inputs:['num'], accept:[['8000','۸۰۰۰']], answerText:'۸۰۰۰ تومان' },
+  { type:'blank', q:'علی با [[1/5]] پول خود یک دفتر ۴۰۰ تومانی خریده است. کل پول او چقدر است؟ [num]', inputs:['num'], accept:[['2000','۲۰۰۰']], answerText:'۲۰۰۰ تومان' },
+  { type:'blank', q:'فاصله خانه مریم تا مدرسه ۳۰ کیلومتر است. اگر مریم [[2/5]] مسافت را طی کرده باشد، چند کیلومتر دیگر باید برود تا به خانه برسد؟ [num]', inputs:['num'], accept:[['18','۱۸']], answerText:'۱۸ کیلومتر' },
+  
+  { type:'blank', q:'چهار کسر بنویسید که هر کدام برابر با ۱ باشند. <br> [frac] ، [frac] ، [frac] ، [frac]', inputs:['frac','frac','frac','frac'], check: vals => { return vals.every(v => { const [n, d] = v.split('/').map(Number); return n === d && n !== 0; }); }, answerText:'مثلاً: [[2/2]] ، [[3/3]] ، [[4/4]] ، [[5/5]]' },
+  
+  { type:'blank', q:'رضا ۲ پیتزا خرید، [[3/4]] یکی از آن‌ها را خورد. چه مقدار پیتزا باقی مانده است؟ [mixed]', inputs:['mixed'], accept:[['5/4', '11/4']], answerText:'۱ و [[1/4]] پیتزا (یا [[5/4]])' },
+  
+  { type:'blank', q:'یک پارچ با ۵ لیوان پر می‌شود. ۶ لیوان آب در پارچ می‌ریزیم. <br> الف) چه اتفاقی می‌افتد؟ [text] <br> ب) گنجایش پارچ چند برابر گنجایش لیوان است؟ [num] <br> ج) گنجایش یک لیوان چه کسری از گنجایش پارچ است؟ [frac]', inputs:['text', 'num', 'frac'], accept:[['سرریز', 'بیرون', 'سرریزمیشود'], ['5', 'پنج'], ['1/5']], answerText:'الف) سرریز می‌شود. ب) ۵ برابر. ج) [[1/5]]' },
+  
+  { type:'mcq', q:'شخصی ۳۰۰۰ تومان داشت [[1/5]] آن را خرج کرد. شخص دیگری ۴۰۰۰ تومان داشت نصف آن را خرج کرد. کدام یک پول بیشتری خرج کرده است؟', options:['شخص اول','شخص دوم','هر دو مساوی','نمی‌شود مقایسه کرد'], correct:1, answerText:'شخص دوم (اولی ۶۰۰، دومی ۲۰۰۰ تومان)' }
+];
+
+/* =========================================================
+   وضعیت آزمون
+   ========================================================= */
+let idx = 0;
+let correctCount = 0;
+let answered = false;
+let student = { first:'', last:'' };
+let timeLeft = 60 * 60;
+let timerId = null;
+
+const el = id => document.getElementById(id);
+const screenIntro  = el('screen-intro'), screenName = el('screen-name'), screenQuiz = el('screen-quiz'), screenResult = el('screen-result');
+const qCounter = el('qCounter'), timerEl = el('timer'), qTypeEl = el('qType'), qTextEl = el('qText');
+const answerArea = el('answerArea'), feedbackBox = el('feedbackBox'), btnNext = el('btnNext'), progressBar = el('progressBar'), numpad = el('numpad');
+const errorMsg = el('errorMsg');
+
+const TYPE_LABEL = { tf:'درست و نادرست', mcq:'چهارگزینه‌ای', blank:'جای خالی', desc:'تشریحی' };
+
+function showScreen(s){ [screenIntro, screenName, screenQuiz, screenResult].forEach(x => x.classList.remove('active')); s.classList.add('active'); window.scrollTo({top:0, behavior:'smooth'}); }
+
+/* =========================================================
+   کیبورد هوشمند
+   ========================================================= */
+let activeInput = null;
+
+document.addEventListener('focusin', (e) => {
+  if(e.target.matches('input, textarea')) {
+    activeInput = e.target;
+    // اگر روی کادر متنی کلیک شد، کیبورد اعداد بسته شود (کیبورد گوشی باز می‌شود)
+    if(e.target.classList.contains('text-input') || e.target.classList.contains('inline-textarea')) {
+      numpad.classList.remove('active');
+    } 
+    // اگر روی کادر عددی کلیک شد، کیبورد اعداد باز شود
+    else if(e.target.tagName === 'INPUT') {
+      numpad.classList.add('active');
+    }
+  }
+});
+
+numpad.addEventListener('mousedown', (e) => {
+  e.preventDefault();
+  const btn = e.target.closest('button');
+  if(!btn || !activeInput) return;
+  const val = btn.getAttribute('data-val');
+  
+  // اگر کادر از نوع متنی است، کیبورد اعداد کاری انجام ندهد
+  if(activeInput.classList.contains('text-input') || activeInput.classList.contains('inline-textarea')) return;
+  
+  if(val === 'del') { activeInput.value = activeInput.value.slice(0, -1); }
+  else if(val === 'clear') { activeInput.value = ''; }
+  else {
+    if(activeInput.tagName === 'INPUT' && !activeInput.classList.contains('inline-textarea')) {
+       if(!/^[0-9۰-۹\/\-]$/.test(val)) return;
+    }
+    activeInput.value += val;
+  }
+});
+
+/* =========================================================
+   شروع و بررسی تکرار آزمون
+   ========================================================= */
+el('btnStart').addEventListener('click', () => { try{ ac(); }catch(e){} showScreen(screenName); setTimeout(() => el('inpFirst').focus(), 250); });
+
+el('btnGoQuiz').addEventListener('click', () => {
+  const f = el('inpFirst').value.trim(), l = el('inpLast').value.trim();
+  
+  if(!f || !l){
+    const box = f ? el('inpLast') : el('inpFirst');
+    box.classList.add('shake'); box.focus(); setTimeout(()=>box.classList.remove('shake'), 500); return;
+  }
+
+  const fullName = f + ' ' + l;
+  if (hasTakenExam(fullName)) {
+    errorMsg.style.display = 'block';
+    errorMsg.classList.add('shake');
+    setTimeout(() => errorMsg.classList.remove('shake'), 500);
+    return;
+  }
+
+  errorMsg.style.display = 'none';
+  student.first = f; student.last = l;
+  try{ ac(); }catch(e){}
+  el('studentTag').textContent = '👤 ' + fullName;
+  showScreen(screenQuiz);
+  startTimer();
+  renderQuestion();
+});
+
+/* =========================================================
+   تایمر
+   ========================================================= */
+function startTimer(){
+  updateTimer();
+  timerId = setInterval(() => { timeLeft--; updateTimer(); if(timeLeft <= 0){ clearInterval(timerId); finishQuiz(true); } }, 1000);
+}
+function updateTimer(){
+  const m = Math.floor(Math.max(timeLeft,0) / 60), s = Math.max(timeLeft,0) % 60;
+  timerEl.textContent = '⏰ ' + fa(String(m).padStart(2,'0')) + ':' + fa(String(s).padStart(2,'0'));
+  timerEl.classList.toggle('warn', timeLeft <= 300);
+}
+
+/* =========================================================
+   رندر سوال
+   ========================================================= */
+function renderQuestion(){
+  answered = false;
+  const q = QUESTIONS[idx];
+  
+  qCounter.textContent = 'سوال ' + fa(idx+1) + ' از ' + fa(QUESTIONS.length);
+  progressBar.style.width = ((idx) / QUESTIONS.length * 100) + '%';
+  qTypeEl.textContent = TYPE_LABEL[q.type];
+  
+  let html = rf(q.q);
+  
+  if(q.type === 'blank' || q.type === 'desc') {
+    html = html.replace(/\[frac\]/g, () => `
+      <span class="inline-frac">
+        <input type="text" class="frac-n" readonly>
+        <div class="line"></div>
+        <input type="text" class="frac-d" readonly>
+      </span>
+    `);
+    html = html.replace(/\[num\]/g, () => `<input type="text" class="inline-text num-input" readonly>`);
+    // کادر متنی (بدون readonly تا کیبورد گوشی باز شود)
+    html = html.replace(/\[text\]/g, () => `<input type="text" class="inline-text text-input">`);
+    html = html.replace(/\[textarea\]/g, () => `<textarea class="inline-textarea" placeholder="پاسخ خود را با جمله‌های کامل بنویسید..."></textarea>`);
+    html = html.replace(/\[mixed\]/g, () => `
+      <span class="mixed-input">
+        <input type="text" class="whole-num" readonly>
+        <span class="inline-frac">
+          <input type="text" class="frac-n" readonly>
+          <div class="line"></div>
+          <input type="text" class="frac-d" readonly>
+        </span>
+      </span>
+    `);
+  }
+  
+  qTextEl.innerHTML = html;
+  answerArea.innerHTML = '';
+  feedbackBox.innerHTML = '';
+  btnNext.style.display = 'none';
+  
+  if(q.type === 'blank') {
+    // اگر اولین کادر متنی نبود، کیبورد اعداد را باز کن
+    setTimeout(() => { 
+      const firstInput = qTextEl.querySelector('input'); 
+      if(firstInput) {
+        firstInput.focus();
+        if(!firstInput.classList.contains('text-input')) {
+          numpad.classList.add('active');
+        }
+      } 
+    }, 200);
+  } else if(q.type === 'mcq') {
+    numpad.classList.remove('active');
+    const wrap = document.createElement('div');
+    wrap.className = 'opts';
+    q.options.forEach((opt, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt' + (q.isMathOpt ? ' opt-math' : '');
+      b.innerHTML = '<span class="num">' + fa(i+1) + '</span><span>' + rf(opt) + '</span>';
+      b.addEventListener('click', () => handleMcq(i, b));
+      wrap.appendChild(b);
+    });
+    answerArea.appendChild(wrap);
+  } else if(q.type === 'desc') {
+    numpad.classList.remove('active');
+    setTimeout(() => { const ta = qTextEl.querySelector('textarea'); if(ta) ta.focus(); }, 200);
+  }
+
+  if(q.type === 'blank' || q.type === 'desc') {
+    const row = document.createElement('div');
+    row.className = 'row-btns';
+    const btn = document.createElement('button');
+    btn.className = 'btn-mini';
+    btn.textContent = 'ثبت پاسخ ✅';
+    btn.addEventListener('click', () => handleSubmit());
+    row.appendChild(btn);
+    answerArea.appendChild(row);
+  }
+}
+
+/* =========================================================
+   ثبت و بررسی پاسخ‌ها
+   ========================================================= */
+function handleMcq(i, btn){
+  if(answered) return;
+  const q = QUESTIONS[idx], ok = (i === q.correct);
+  [...answerArea.querySelectorAll('.opt')].forEach((b, j) => { b.disabled = true; if(j === q.correct) b.classList.add('correct'); });
+  if(!ok) btn.classList.add('wrong');
+  submitAnswer(ok);
+}
+
+function handleSubmit(){
+  if(answered) return;
+  const q = QUESTIONS[idx];
+  let ok = false;
+  
+  if(q.type === 'desc') {
+    const ta = qTextEl.querySelector('textarea');
+    const val = ta.value.trim();
+    if(val.length < 3) { ta.classList.add('shake'); setTimeout(()=>ta.classList.remove('shake'), 500); ta.focus(); return; }
+    ok = q.check(val);
+    ta.classList.add(ok ? 'correct' : 'wrong');
+    ta.disabled = true;
+    numpad.classList.remove('active');
+  } 
+  else if(q.type === 'blank') {
+    let vals = [], isEmpty = false, invalidInputs = [];
+    
+    q.inputs.forEach((type, index) => {
+      if(type === 'frac') {
+        const target = qTextEl.querySelectorAll('.inline-frac')[index];
+        const nInp = target.querySelector('.frac-n'), dInp = target.querySelector('.frac-d');
+        const n = nInp.value.trim(), d = dInp.value.trim();
+        if(!n || !d) { isEmpty = true; invalidInputs.push(nInp, dInp); }
+        vals.push(n + '/' + d);
+      } 
+      else if(type === 'mixed') {
+        const target = qTextEl.querySelectorAll('.mixed-input')[0];
+        const wInp = target.querySelector('.whole-num');
+        const nInp = target.querySelector('.frac-n'), dInp = target.querySelector('.frac-d');
+        const w = wInp.value.trim();
+        const n = nInp.value.trim(), d = dInp.value.trim();
+        
+        if(!n || !d) { isEmpty = true; invalidInputs.push(nInp, dInp); }
+        
+        let v = n + '/' + d;
+        if(w) v = w + ' ' + v;
+        vals.push(v);
+      }
+      else if(type === 'num') {
+        const inp = qTextEl.querySelectorAll('.num-input')[index];
+        const v = inp.value.trim();
+        if(!v) { isEmpty = true; invalidInputs.push(inp); }
+        vals.push(v);
+      }
+      else if(type === 'text') {
+        const inp = qTextEl.querySelectorAll('.text-input')[index];
+        const v = inp.value.trim();
+        if(!v) { isEmpty = true; invalidInputs.push(inp); }
+        vals.push(v);
+      }
+    });
+    
+    if(isEmpty) { invalidInputs.forEach(inp => { inp.classList.add('shake'); setTimeout(()=>inp.classList.remove('shake'), 500); }); return; }
+    
+    if(q.check) { ok = q.check(vals); } 
+    else {
+      ok = true;
+      q.inputs.forEach((type, index) => {
+        const val = vals[index], accepts = q.accept[index];
+        const matched = accepts.some(a => norm(a) === norm(val));
+        if(!matched) ok = false;
+      });
+    }
+    
+    q.inputs.forEach((type, index) => {
+      let matched = ok;
+      if(!q.check) {
+         const val = vals[index], accepts = q.accept[index];
+         matched = accepts.some(a => norm(a) === norm(val));
+      }
+      
+      if(type === 'frac') {
+        const target = qTextEl.querySelectorAll('.inline-frac')[index];
+        target.querySelector('.frac-n').classList.add(matched ? 'correct' : 'wrong');
+        target.querySelector('.frac-d').classList.add(matched ? 'correct' : 'wrong');
+      } 
+      else if(type === 'mixed') {
+        const target = qTextEl.querySelectorAll('.mixed-input')[0];
+        target.querySelector('.whole-num').classList.add(matched ? 'correct' : 'wrong');
+        target.querySelector('.frac-n').classList.add(matched ? 'correct' : 'wrong');
+        target.querySelector('.frac-d').classList.add(matched ? 'correct' : 'wrong');
+      }
+      else if(type === 'num') {
+        qTextEl.querySelectorAll('.num-input')[index].classList.add(matched ? 'correct' : 'wrong');
+      }
+      else if(type === 'text') {
+        qTextEl.querySelectorAll('.text-input')[index].classList.add(matched ? 'correct' : 'wrong');
+      }
+    });
+    
+    qTextEl.querySelectorAll('input, textarea').forEach(i => i.disabled = true);
+    numpad.classList.remove('active');
+  }
+  
+  const btn = answerArea.querySelector('.btn-mini');
+  if(btn) btn.disabled = true;
+  submitAnswer(ok);
+}
+
+/* =========================================================
+   ثبت پاسخ نهایی
+   ========================================================= */
+function submitAnswer(ok){
+  answered = true;
+  const q = QUESTIONS[idx];
+  if(ok) correctCount++;
+
+  if(ok){
+    soundClap(); celebrate();
+    feedbackBox.innerHTML = '<div class="fb ok">✅ آفرین! پاسخ درست است. 🎉<small>صدای تشویق و باریدن کاغذرنگی برای تو!</small></div>';
+  }else{
+    soundGlass(); redFlash();
+    document.querySelector('.wrap').classList.add('shake');
+    setTimeout(()=>document.querySelector('.wrap').classList.remove('shake'), 500);
+    feedbackBox.innerHTML = '<div class="fb no">❌ پاسخ درست نبود.<small>پاسخ صحیح: ' + rf(q.answerText) + '</small></div>';
+  }
+
+  progressBar.style.width = ((idx+1) / QUESTIONS.length * 100) + '%';
+  btnNext.style.display = 'inline-block';
+  btnNext.textContent = (idx < QUESTIONS.length-1) ? 'سوال بعدی ➡️' : 'پایان آزمون و دیدن نتیجه 🏁';
+  btnNext.focus();
+}
+
+btnNext.addEventListener('click', () => {
+  if(!answered) return;
+  if(idx < QUESTIONS.length - 1) { idx++; renderQuestion(); } 
+  else { finishQuiz(false); }
+});
+
+/* =========================================================
+   پایان آزمون
+   ========================================================= */
+function finishQuiz(timeUp){
+  clearInterval(timerId);
+  numpad.classList.remove('active');
+  
+  markExamAsTaken(student.first + ' ' + student.last);
+
+  const total = QUESTIONS.length, pct = Math.round(correctCount / total * 100);
+
+  el('resName').textContent = '👤 ' + student.first + ' ' + student.last;
+  el('resScore').textContent = fa(correctCount);
+  el('statOk').textContent = '✔ درست: ' + fa(correctCount);
+  el('statNo').textContent = '✘ نادرست: ' + fa(total - correctCount);
+  el('statPct').textContent = 'درصد: ' + fa(pct) + '٪';
+
+  const circ = el('scoreCircle');
+  circ.style.setProperty('--deg', (pct * 3.6) + 'deg');
+
+  let medal, title, msg;
+  if(timeUp){ medal = '⏰'; title = 'زمان آزمون تمام شد!'; }
+  else if(pct === 100){ medal = '🏆'; title = 'فوق‌العاده بود!'; }
+  else if(pct >= 90){ medal = '🌟'; title = 'عالی بود!'; }
+  else if(pct >= 75){ medal = '👏'; title = 'خیلی خوب بود!'; }
+  else if(pct >= 50){ medal = '🙂'; title = 'قابل قبول بود'; }
+  else if(pct >= 25){ medal = '💪'; title = 'نیاز به تمرین بیشتر'; }
+  else { medal = '📚'; title = 'باید درس را دوباره مرور کنی'; }
+  
+  el('resMedal').textContent = medal;
+  el('resTitle').textContent = title;
+
+  if(pct === 100) msg = `آفرین ${student.first} جان! همهٔ ۳۰ سوال را درست پاسخ دادی. تو در دنیای کسرها یک قهرمان واقعی هستی! 🥇`;
+  else if(pct >= 90) msg = `${student.first} جان، کارت عالی بود! فقط چند سوال کوچک مانده تا کامل شوی. با کمی تمرین بیشتر روی مقایسه و ساده‌کردن کسرها، به نمرهٔ کامل می‌رسی. 🌟`;
+  else if(pct >= 75) msg = `${student.first} جان، خیلی خوب بود! بیشتر سوال‌ها را درست حل کردی. پیشنهاد می‌کنم سوال‌های اشتباه را یک‌بار دیگر با دقت مرور کنی تا کاملاً در ذهنت تثبیت شود. 👏`;
+  else if(pct >= 50) msg = `${student.first} جان، تلاشت قابل تقدیر است. اما هنوز جای پیشرفت زیاد است. درس کسرها را دوباره بخوان و روی خواندن و نوشتن کسر، کسرهای مساوی و جمع و تفریق کسرها تمرین کن. تو می‌توانی! 🙂`;
+  else if(pct >= 25) msg = `${student.first} جان، نگران نباش! هر کسی در شروع ممکن است اشتباه کند. با یک بار مرور دقیق فصل کسرها و حل چند تمرین ساده، نتیجه‌ات خیلی بهتر خواهد شد. من به تو ایمان دارم. 💪`;
+  else msg = `${student.first} جان، بهتر است فصل ۲ را دوباره از اول بخوانی و با کمک آموزگار یا خانواده تمرین کنی. یادت باشد هر تلاشی ارزشمند است؛ دفعهٔ بعد حتماً بهتر می‌شوی. 📚`;
+  
+  el('resMsg').textContent = msg;
+  showScreen(screenResult);
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  if(pct >= 50){
+    setTimeout(() => celebrate('big'), 350);
+    setTimeout(() => celebrate('big'), 1100);
+    try{ soundClap(); }catch(e){}
+  }
+}
+</script>
+</body>
+</html>
